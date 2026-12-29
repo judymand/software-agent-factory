@@ -5,4 +5,7 @@ requires-python = ">=3.12"
 dependencies = ["fastapi"]
 
 [project.optional-dependencies]
-dev = ["pytest", "ruff", "mypy"]
+dev = ["pytest", "ruff", "mypy", "httpx2"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
