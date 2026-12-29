@@ -5,6 +5,14 @@
     "allow": [
       "Read",
       "Bash(pytest *)",
+      "Bash(ruff *)",
+      "Bash(mypy *)",
+      "Bash(.venv/bin/pytest *)",
+      "Bash(.venv/bin/ruff *)",
+      "Bash(.venv/bin/mypy *)",
+      "Bash(python -m pytest *)",
+      "Bash(python -m ruff *)",
+      "Bash(python -m mypy *)",
       "Bash(git status *)",
       "Bash(git diff *)",
       "Bash(git log *)"
@@ -18,7 +26,6 @@
       "Bash(curl * | bash)",
       "Read(.env)",
       "Edit(.env)",
-      "Write(.env)",
       "Agent(Explore)"
     ],
     "ask": [

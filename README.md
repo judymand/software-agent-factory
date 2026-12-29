@@ -4,7 +4,12 @@ A software agent factory: a harness for Claude Code. Copy this repo as the start
 
 ## What it contains
 
-Only the skeleton for now: project instructions (`CLAUDE.md`), a GitHub MCP server config (`.mcp.json`), and empty `.claude/` folders. Agents, commands, and hooks come in later stages.
+- Project instructions (`CLAUDE.md`) and a GitHub MCP server config (`.mcp.json`).
+- 5 agents: `planner`, `implementer`, `test-writer`, `code-reviewer` and `debugger`.
+- 3 commands: `/feature`, `/fix` and `/pr-review`.
+- `.claude/settings.json`: the default model, permission rules and hook setup.
+- 4 hooks: block dangerous shell commands, protect secrets and lockfiles, format edited Python files, and run the tests before Claude stops.
+- An API rule (`.claude/rules/api.md`) for files under `src/api/`.
 
 The default stack is Python 3.12, FastAPI, pytest, ruff, and mypy. The template does not include app code or a `pyproject.toml`; you add those in your own project.
 
@@ -12,36 +17,54 @@ The default stack is Python 3.12, FastAPI, pytest, ruff, and mypy. The template 
 
 - [Claude Code](https://claude.com/claude-code)
 - A Claude Pro account
+- [jq](https://jqlang.org/), which the hooks use to read their input. Without it the blocking hooks refuse every Bash, Edit and Write call.
+- `ruff`, `pytest` and `mypy`, installed in your project's `.venv` (or available on `PATH`). The hooks look in `.venv` first.
 - A GitHub personal access token for the GitHub MCP server, set in the shell where you start Claude Code:
 
   ```sh
   export GITHUB_MCP_TOKEN=<your-token>
   ```
 
+  An `export` lasts only for that terminal. Run it in each new terminal, or add the line to `~/.zshrc`.
+
+- If you installed the Claude Code CLI, `~/.local/bin` must be on your `PATH`. Add this line to `~/.zshrc`:
+
+  ```sh
+  export PATH="$HOME/.local/bin:$PATH"
+  ```
+
 ## Use it as a template
 
-1. On GitHub, click **Use this template** and create your new repository.
-2. Clone it:
+1. When Claude Code first asks whether you trust the project folder (at step 5), accept. Otherwise the allow rules in `.claude/settings.json` are ignored.
+2. On GitHub, click **Use this template** and create your new repository.
+3. Clone it:
 
    ```sh
    git clone https://github.com/<you>/<your-project>.git
    cd <your-project>
    ```
 
-3. Adapt `CLAUDE.md` to your project: name, stack, commands, and rules.
-4. Run `claude` in the project folder and approve the GitHub MCP server when asked.
+4. Adapt `CLAUDE.md` to your project: name, stack, commands, and rules.
+5. Run `claude` in the project folder, accept the trust dialog, and approve the GitHub MCP server when asked.
 
 > **Maintainers:** the **Use this template** button only appears after you turn on **Template repository** manually in the repo's GitHub **Settings**. Do not try to do it from code.
+
+## Known limitations
+
+- The dangerous-command hook does not catch `rm` with the flags split apart, such as `rm -r -f`.
+- It matches text, so it also blocks harmless commands that only mention `rm -rf`.
+- The hooks are a safety net against common mistakes, not a security sandbox.
 
 ## Project structure
 
 ```
 .
 ├── .claude/
-│   ├── agents/      # empty until a later stage
-│   ├── commands/    # empty until a later stage
-│   ├── hooks/       # empty until a later stage
-│   └── rules/       # empty until a later stage
+│   ├── agents/      # 5 subagents
+│   ├── commands/    # /feature, /fix, /pr-review
+│   ├── hooks/       # 4 hook scripts
+│   ├── rules/       # api.md
+│   └── settings.json
 ├── .gitignore
 ├── .mcp.json        # GitHub MCP server
 ├── CLAUDE.md        # project instructions for Claude Code

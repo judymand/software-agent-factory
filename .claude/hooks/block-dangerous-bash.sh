@@ -49,12 +49,13 @@ if matches "${start}(curl|wget)${end}.*\|[[:space:]]*(sudo[[:space:]]+)?([^[:spa
   block "piping a download into a shell is not allowed. Download it and review it first."
 fi
 
-# The test-writer agent may only run pytest: one plain command, with no
-# chaining, pipes, redirects or command substitution.
+# The test-writer agent may only run pytest, ruff or mypy (bare, via
+# 'python -m' or from .venv/bin): one plain command, with no chaining, pipes,
+# redirects or command substitution.
 if [ "$agent" = "test-writer" ]; then
-  pytest_only='^[[:space:]]*(python3?[[:space:]]+-m[[:space:]]+)?pytest([[:space:]]|$)'
-  if ! matches "$pytest_only" || [[ "$command" == *[\;\&\|\<\>\`\$]* || "$command" == *$'\n'* ]]; then
-    block "test-writer may only run a single plain pytest command, e.g. 'pytest -q'."
+  check_only='^[[:space:]]*(python3?[[:space:]]+-m[[:space:]]+|\.venv/bin/)?(pytest|ruff|mypy)([[:space:]]|$)'
+  if ! matches "$check_only" || [[ "$command" == *[\;\&\|\<\>\`\$]* || "$command" == *$'\n'* ]]; then
+    block "test-writer may only run a single plain pytest, ruff or mypy command, e.g. '.venv/bin/pytest -q'."
   fi
 fi
 
