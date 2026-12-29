@@ -9,10 +9,12 @@ Python 3.12, FastAPI
 ## Commands
 
 - Install deps: `pip install -e ".[dev]"` (needs a `pyproject.toml` with a `dev` extra)
-- Test: `pytest -q`
-- Lint: `ruff check .`
-- Format check: `ruff format --check .`
-- Type-check: `mypy .`
+- Test: `.venv/bin/pytest -q`
+- Lint: `.venv/bin/ruff check .`
+- Format check: `.venv/bin/ruff format --check .`
+- Type-check: `.venv/bin/mypy .`
+
+If the project has no `.venv`, activate your environment and use the bare commands (`pytest`, `ruff`, `mypy`).
 
 ## Rules
 
