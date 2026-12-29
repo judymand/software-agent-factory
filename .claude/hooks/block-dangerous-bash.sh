@@ -34,9 +34,25 @@ if matches "${start}rm${args}-[a-zA-Z]*([rR][a-zA-Z]*f|f[a-zA-Z]*[rR])"; then
   block "'rm -rf' is not allowed. Ask the user to run it."
 fi
 
-# git push --force, also as -f and --force-with-lease
-if matches "${start}git${args}push${args}(--force|-f${end})"; then
+# The same with the flags apart: rm -r -f, rm --recursive --force ...
+recursive='(-[a-zA-Z]*[rR][a-zA-Z]*|--recursive)'
+force='(-[a-zA-Z]*f[a-zA-Z]*|--force)'
+if matches "${start}rm${args}${recursive}${args}${force}" ||
+  matches "${start}rm${args}${force}${args}${recursive}"; then
+  block "recursive forced 'rm' is not allowed. Ask the user to run it."
+fi
+
+# git push --force, also as -f, --force-with-lease and +<branch>
+if matches "${start}git${args}push${args}(--force|-f${end}|[\"']?\+)"; then
   block "force-push is not allowed. Ask the user to run it."
+fi
+
+# git clean with -f or --force, unless it is a dry run (-n, --dry-run). Each
+# command is checked by itself, so a dry run does not excuse a later clean.
+if tr ';&|' '\n' <<<"${command//$'\\\n'/ }" |
+  grep -E -- "${start}git${args}clean${args}${force}" |
+  grep -Evq -- "[[:space:]](-[a-zA-Z]*n[a-zA-Z]*|--dry-run)${end}"; then
+  block "'git clean -f' is not allowed. Preview with 'git clean -n' and ask the user to run it."
 fi
 
 # git reset --hard

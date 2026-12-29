@@ -9,11 +9,12 @@ if ! file_path=$(jq -er '.tool_input.file_path'); then
 fi
 
 case "$(basename -- "$file_path")" in
-  .env | *.pem | *.key)
+  .env.example) ;; # a template without secrets; must come before .env.*
+  .env | .env.* | *.pem | *.key)
     echo "Blocked by protect-files.sh: '$file_path' may contain secrets. Ask the user to edit it." >&2
     exit 2
     ;;
-  package-lock.json | poetry.lock | Pipfile.lock)
+  package-lock.json | poetry.lock | Pipfile.lock | uv.lock)
     echo "Blocked by protect-files.sh: '$file_path' is a lockfile. Update it with the package manager." >&2
     exit 2
     ;;

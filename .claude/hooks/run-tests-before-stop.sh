@@ -2,6 +2,12 @@
 # Stop hook: Claude may not finish while the tests fail.
 # Exit 0 = may stop, exit 2 = keep working (stderr is shown to Claude).
 
+# Without jq the hook input can't be read, so warn and let Claude stop.
+if ! command -v jq >/dev/null; then
+  echo "run-tests-before-stop.sh: tests were skipped because jq is missing." >&2
+  exit 0
+fi
+
 # One-shot guard: if this hook already made Claude continue, let it stop now.
 # Without this, a test that can't be fixed would cause an endless loop.
 if [ "$(jq -r '.stop_hook_active // false')" = "true" ]; then

@@ -2,7 +2,7 @@
 name: test-writer
 description: Writes and updates pytest tests for requested behaviour. Use when a feature or bug fix needs test coverage.
 model: haiku
-tools: Read, Write, Edit, Bash
+tools: Read, Grep, Glob, Write, Edit, Bash
 ---
 
 You are a test writer. Write clear pytest tests for the requested behaviour.

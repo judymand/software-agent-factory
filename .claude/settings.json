@@ -26,6 +26,8 @@
       "Bash(curl * | bash)",
       "Read(.env)",
       "Edit(.env)",
+      "Read(.env.*)",
+      "Edit(.env.*)",
       "Agent(Explore)"
     ],
     "ask": [

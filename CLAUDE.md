@@ -8,7 +8,13 @@ Python 3.12, FastAPI
 
 ## Commands
 
-- Install deps: `pip install -e ".[dev]"` (needs a `pyproject.toml` with a `dev` extra)
+- Set up the venv and install deps (use `python3` if `python3.12` is not available):
+
+  ```sh
+  python3.12 -m venv .venv
+  .venv/bin/pip install -e ".[dev]"
+  ```
+
 - Test: `.venv/bin/pytest -q`
 - Lint: `.venv/bin/ruff check .`
 - Format check: `.venv/bin/ruff format --check .`

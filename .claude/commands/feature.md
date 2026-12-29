@@ -13,4 +13,6 @@ Run these steps in order, giving each agent the context it needs from earlier st
 4. Use the **code-reviewer** agent to review the changed files. Give it the list of files and the diff.
 5. Run `.venv/bin/pytest -q`, `.venv/bin/ruff check .`, `.venv/bin/ruff format --check .` and `.venv/bin/mypy .`, one command at a time, and report a short summary: plan path, files changed, test, lint, format and type-check results, and review findings. If the project has no `.venv`, activate your environment and use the bare commands (`pytest`, `ruff`, `mypy`).
 
-If tests fail after step 2, 3 or 5, stop and report the failures. Do not fix review findings without asking the user.
+If tests fail after step 2, 3 or 5, use the **debugger** agent to fix the root cause in application code. Give it the failure output. Run `.venv/bin/pytest -q` again, then continue with the next step. If the same failure persists after 3 attempts, stop and report it. Never weaken a test to get it green.
+
+Do not fix review findings without asking the user.

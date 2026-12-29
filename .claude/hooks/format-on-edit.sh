@@ -16,7 +16,7 @@ if ! command -v ruff >/dev/null; then
 fi
 
 # Fix first, then format, so the fixes are formatted too.
-ruff check --fix "$file_path"
+ruff check --fix --unfixable F401 "$file_path"
 ruff format "$file_path"
 
 exit 0
