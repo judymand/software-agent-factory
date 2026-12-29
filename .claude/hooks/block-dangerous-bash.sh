@@ -57,6 +57,16 @@ if [ "$agent" = "test-writer" ]; then
   if ! matches "$check_only" || [[ "$command" == *[\;\&\|\<\>\`\$]* || "$command" == *$'\n'* ]]; then
     block "test-writer may only run a single plain pytest, ruff or mypy command, e.g. '.venv/bin/pytest -q'."
   fi
+
+  # No 'ruff format' or 'ruff check --fix': both rewrite files. Quotes and
+  # backslashes are removed first, so that "format" or --f\ix still match.
+  plain=$(tr -d "\"'\\\\" <<<"$command")
+  ruff='^[[:space:]]*(python3?[[:space:]]+-m[[:space:]]+|\.venv/bin/)?ruff[[:space:]]+'
+  options='((--(config|color)[[:space:]]+[^[:space:]]+|-[^[:space:]]+)[[:space:]]+)*' # before the subcommand
+  if grep -Eq -- "${ruff}${options}format([[:space:]]|$)" <<<"$plain" ||
+    grep -Eq -- "${ruff}(.*[[:space:]])?--fix(-only)?([[:space:]=]|$)" <<<"$plain"; then
+    block "test-writer may not run 'ruff format' or 'ruff check --fix'. Use 'ruff check' without --fix; formatting is done by the format-on-edit hook."
+  fi
 fi
 
 exit 0
