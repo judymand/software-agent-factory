@@ -26,8 +26,12 @@
       "Bash(curl * | bash)",
       "Read(.env)",
       "Edit(.env)",
-      "Read(.env.*)",
-      "Edit(.env.*)",
+      "Read(.env.local)",
+      "Edit(.env.local)",
+      "Read(.env.production)",
+      "Edit(.env.production)",
+      "Read(.env.development)",
+      "Edit(.env.development)",
       "Agent(Explore)"
     ],
     "ask": [
