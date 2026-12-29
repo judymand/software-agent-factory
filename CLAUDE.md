@@ -19,6 +19,7 @@ Python 3.12, FastAPI
 - Lint: `.venv/bin/ruff check .`
 - Format check: `.venv/bin/ruff format --check .`
 - Type-check: `.venv/bin/mypy .`
+- Run locally: `.venv/bin/uvicorn api.main:app --app-dir src --reload` (once src/api/main.py exists)
 
 If the project has no `.venv`, activate your environment and use the bare commands (`pytest`, `ruff`, `mypy`).
 
